@@ -1,8 +1,7 @@
-// -----------------------------------------------------------------------
-// <copyright file="Program.cs" company="Altemiq">
-// Copyright (c) Altemiq. All rights reserved.
-// </copyright>
-// -----------------------------------------------------------------------
+﻿#!/usr/bin/env dotnet
+
+#:sdk Microsoft.NET.Sdk.Web
+#:include Extensions.cs
 
 var app = WebApplication
     .CreateBuilder(args)

@@ -1,15 +1,14 @@
-﻿// -----------------------------------------------------------------------
-// <copyright file="Extensions.cs" company="Altemiq">
-// Copyright (c) Altemiq. All rights reserved.
-// </copyright>
-// -----------------------------------------------------------------------
+﻿#:package Microsoft.Extensions.Http.Resilience@11.0.0
+#:package Microsoft.Extensions.ServiceDiscovery@11.0.0
+#:package OpenTelemetry.Exporter.OpenTelemetryProtocol@1.20.1
+#:package OpenTelemetry.Extensions.Hosting@1.20.1
+#:package OpenTelemetry.Instrumentation.AspNetCore@1.20.2
+#:package OpenTelemetry.Instrumentation.Http@1.20.2
+#:package OpenTelemetry.Instrumentation.Runtime@1.20.1
 
-using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 using OpenTelemetry;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Trace;

@@ -1,17 +1,12 @@
-﻿// -----------------------------------------------------------------------
-// <copyright file="Program.cs" company="Altemiq">
-// Copyright (c) Altemiq. All rights reserved.
-// </copyright>
-// -----------------------------------------------------------------------
+﻿#!/usr/bin/env dotnet
 
-#pragma warning disable CA1848, CA1873
+#:sdk Microsoft.NET.Sdk.Web
+#:package Azure.Storage.Blobs@12.30.1
+#:package Microsoft.Extensions.Hosting@11.0.0
+#:include Extensions.cs
 
 using System.Diagnostics;
 using Azure.Storage.Blobs;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 
 var builder = Host
     .CreateApplicationBuilder(args)
@@ -24,8 +19,6 @@ builder.Services
 using var host = builder.Build();
 
 await host.RunAsync().ConfigureAwait(false);
-
-#pragma warning disable IDE0040, MA0047, SA1400, RCS1110
 
 /// <summary>
 /// The data seeder.
@@ -45,7 +38,7 @@ sealed class Seeder(
     {
         using var activity = activitySource.StartActivity("seeding", ActivityKind.Internal);
 
-        if (FindDataDirectory(AppDomain.CurrentDomain.BaseDirectory) is { } rootDirectory)
+        if (FindDataDirectory(Environment.CurrentDirectory) is { } rootDirectory)
         {
             var connectionString =
                 configuration.GetConnectionString("blobs")

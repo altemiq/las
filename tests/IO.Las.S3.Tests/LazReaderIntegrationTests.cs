@@ -8,7 +8,7 @@ public class LazReaderIntegrationTests(AppFixture fixture)
     [Arguments("lidar", "laz/asuf.laz", false)]
     public async Task LazExists(string bucketName, string blobName, bool expected)
     {
-        _ = await Assert.That(() => S3Las.Exists(bucketName, blobName, fixture.CreateAmazonS3Client())).IsEqualTo(expected);
+        _ = await Assert.That(() => S3Las.Exists(bucketName, blobName, fixture.CreateAmazonS3Client("ministack"))).IsEqualTo(expected);
     }
 
     [Test]
@@ -16,7 +16,7 @@ public class LazReaderIntegrationTests(AppFixture fixture)
     [Arguments("lidar", "laz/asuf.laz", false)]
     public async Task LazExistsAsync(string bucketName, string key, bool expected)
     {
-        _ = await Assert.That(async () => await S3Las.ExistsAsync(bucketName, key, fixture.CreateAmazonS3Client())).IsEqualTo(expected);
+        _ = await Assert.That(async () => await S3Las.ExistsAsync(bucketName, key, fixture.CreateAmazonS3Client("ministack"))).IsEqualTo(expected);
     }
 
     [Test]
@@ -26,7 +26,7 @@ public class LazReaderIntegrationTests(AppFixture fixture)
 #endif
     public async Task ReadLaz(string bucketName, string key, int minor)
     {
-        var stream = await S3Las.OpenReadAsync(bucketName, key, fixture.CreateAmazonS3Client());
+        var stream = await S3Las.OpenReadAsync(bucketName, key, fixture.CreateAmazonS3Client("ministack"));
         LazReader reader = new(stream);
 
         await CheckHeader(reader.Header, new(1, minor));

@@ -3,16 +3,17 @@
   <Import Project="$([MSBuild]::GetPathOfFileAbove('$(MSBuildThisFile)', '$(MSBuildThisFileDirectory)../'))" />
 
   <ItemGroup Label="AWS">
-    <PackageVersion Include="Altemiq.Aspire.Hosting.MiniStack" Version="13.6.5" />
+    <PackageVersion Include="Altemiq.Aspire.Hosting.MiniStack" Version="17.0.1" />
     <PackageVersion Include="AWSSDK.Extensions.NETCore.Setup" Version="4.0.102.11" />
   </ItemGroup>
   
   <ItemGroup Label="Azure">
-    <PackageVersion Include="Aspire.Hosting.Azure.Storage" Version="13.6.5" />
+    <PackageVersion Include="Aspire.Hosting.Azure.Storage" Version="17.0.1" />
   </ItemGroup>
 
-  <ItemGroup Label="Http">
-    <PackageVersion Include="Aspire.Hosting" Version="13.6.5" />
+  <ItemGroup Label="Aspire">
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
   </ItemGroup>
   
 </Project>

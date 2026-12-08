@@ -7,7 +7,8 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
 _ = builder
-    .AddProject<Projects.IO_Las_Http_Web>("web-server");
+    .AddDotnetProject("web-server", "../workers/HttpServer.cs")
+    .WithHttpEndpoint(targetPort: 5000);
 
 await builder
     .Build()

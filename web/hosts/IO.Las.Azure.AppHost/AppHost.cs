@@ -12,7 +12,7 @@ var azure = builder
     .AddBlobs("blobs");
 
 _ = builder
-    .AddProject<Projects.IO_Las_Azure_Seeder>("seeder")
+    .AddDotnetProject("seeder", "../workers/Seeder.cs")
     .WithReference(azure)
     .WaitFor(azure);
 
