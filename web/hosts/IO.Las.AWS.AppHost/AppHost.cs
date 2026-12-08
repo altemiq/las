@@ -4,23 +4,26 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+const string ProfileName = "LAS";
+
 var builder = DistributedApplication.CreateBuilder(args);
 
 var profiles = builder
     .AddAWSProfileConfig("aws")
-    .WithProfile(
-        "LAS",
-        builder.AddParameter("access-key-id", new GenerateParameterDefault { MinLength = 12, Lower = false, Upper = false, Special = false }));
+    .AsConfigurationFile()
+    .WithProfile(ProfileName);
 
 var ministack = builder
     .AddMiniStack("ministack", regionEndPoint: Amazon.RegionEndpoint.APSoutheast2, services: MiniStackServices.SimpleStorageService)
     .WithReference(profiles)
-    .EnsureBucket("lidar");
+    .EnsureBucket("lidar", ProfileName);
 
 if (FindDataDirectory(builder.AppHostDirectory) is { } rootDirectory)
 {
     _ = ministack.WithMirror(rootDirectory, "lidar", isReadOnly: true);
 }
+
+builder.AddAmazonS3(ministack, builder.AddAWSSDKConfig().WithProfile(ProfileName));
 
 await builder.Build().RunAsync().ConfigureAwait(false);
 
