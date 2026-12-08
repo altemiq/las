@@ -5,10 +5,9 @@
 // -----------------------------------------------------------------------
 
 #:property ManagePackageVersionsCentrally=false
-#:package Altemiq.CommandLine@2.0.0
+#:package Altemiq.CommandLine@3.0.0
 #:project ../src/IO.Las.Compression/IO.Las.Compression.csproj
 
-using System.CommandLine;
 using Altemiq.IO.Las;
 
 VariableLengthRecordProcessor.Instance.RegisterCompression();
@@ -147,7 +146,7 @@ root.SetAction(parseResult =>
 
     parseResult.InvocationConfiguration.Output.WriteLine("processed {0} points in {1} sec", count, stopwatch.Elapsed.TotalSeconds);
 
-    static void WritePoint(LasWriter writer, (IBasePointDataRecord, ReadOnlyMemory<byte>) record, HeaderBlockBuilder headerBuilder, int returnIndex, int totalReturns, double gpsTime)
+    static void WritePoint(ILasWriter writer, (IBasePointDataRecord, ReadOnlyMemory<byte>) record, HeaderBlockBuilder headerBuilder, int returnIndex, int totalReturns, double gpsTime)
     {
         IBasePointDataRecord toWrite = record.Item1 switch
         {
@@ -167,7 +166,7 @@ root.SetAction(parseResult =>
 
         writer.Write(toWrite, record.Item2.Span);
 
-        IBasePointDataRecord UpdatePointDataRecord(PointDataRecord record)
+        PointDataRecord UpdatePointDataRecord(PointDataRecord record)
         {
             if (returnIndex < 5)
             {
@@ -177,7 +176,7 @@ root.SetAction(parseResult =>
             return record with { ReturnNumber = (byte)(returnIndex + 1), NumberOfReturns = (byte)totalReturns };
         }
 
-        IBasePointDataRecord UpdateGpsPointDataRecord(GpsPointDataRecord record)
+        GpsPointDataRecord UpdateGpsPointDataRecord(GpsPointDataRecord record)
         {
             if (returnIndex < 5)
             {
@@ -187,7 +186,7 @@ root.SetAction(parseResult =>
             return record with { ReturnNumber = (byte)(returnIndex + 1), NumberOfReturns = (byte)totalReturns, GpsTime = gpsTime };
         }
 
-        IBasePointDataRecord UpdateColorPointDataRecord(ColorPointDataRecord record)
+        ColorPointDataRecord UpdateColorPointDataRecord(ColorPointDataRecord record)
         {
             if (returnIndex < 5)
             {
@@ -197,7 +196,7 @@ root.SetAction(parseResult =>
             return record with { ReturnNumber = (byte)(returnIndex + 1), NumberOfReturns = (byte)totalReturns };
         }
 
-        IBasePointDataRecord UpdateGpsColorPointDataRecord(GpsColorPointDataRecord record)
+        GpsColorPointDataRecord UpdateGpsColorPointDataRecord(GpsColorPointDataRecord record)
         {
             if (returnIndex < 5)
             {
@@ -207,7 +206,7 @@ root.SetAction(parseResult =>
             return record with { ReturnNumber = (byte)(returnIndex + 1), NumberOfReturns = (byte)totalReturns, GpsTime = gpsTime };
         }
 
-        IBasePointDataRecord UpdateGpsWaveformPointDataRecord(GpsWaveformPointDataRecord record)
+        GpsWaveformPointDataRecord UpdateGpsWaveformPointDataRecord(GpsWaveformPointDataRecord record)
         {
             if (returnIndex < 5)
             {
@@ -217,7 +216,7 @@ root.SetAction(parseResult =>
             return record with { ReturnNumber = (byte)(returnIndex + 1), NumberOfReturns = (byte)totalReturns, GpsTime = gpsTime };
         }
 
-        IBasePointDataRecord UpdateGpsColorWaveformPointDataRecord(GpsColorWaveformPointDataRecord record)
+        GpsColorWaveformPointDataRecord UpdateGpsColorWaveformPointDataRecord(GpsColorWaveformPointDataRecord record)
         {
             if (returnIndex < 5)
             {
@@ -227,7 +226,7 @@ root.SetAction(parseResult =>
             return record with { ReturnNumber = (byte)(returnIndex + 1), NumberOfReturns = (byte)totalReturns, GpsTime = gpsTime };
         }
 
-        IBasePointDataRecord UpdateExtendedGpsPointDataRecord(ExtendedGpsPointDataRecord record)
+        ExtendedGpsPointDataRecord UpdateExtendedGpsPointDataRecord(ExtendedGpsPointDataRecord record)
         {
             if (returnIndex < 16)
             {
@@ -237,7 +236,7 @@ root.SetAction(parseResult =>
             return record with { ReturnNumber = (byte)(returnIndex + 1), NumberOfReturns = (byte)totalReturns, GpsTime = gpsTime };
         }
 
-        IBasePointDataRecord UpdateExtendedGpsColorPointDataRecord(ExtendedGpsColorPointDataRecord record)
+        ExtendedGpsColorPointDataRecord UpdateExtendedGpsColorPointDataRecord(ExtendedGpsColorPointDataRecord record)
         {
             if (returnIndex < 16)
             {
@@ -247,7 +246,7 @@ root.SetAction(parseResult =>
             return record with { ReturnNumber = (byte)(returnIndex + 1), NumberOfReturns = (byte)totalReturns, GpsTime = gpsTime };
         }
 
-        IBasePointDataRecord UpdateExtendedGpsColorNearInfraredPointDataRecord(ExtendedGpsColorNearInfraredPointDataRecord record)
+        ExtendedGpsColorNearInfraredPointDataRecord UpdateExtendedGpsColorNearInfraredPointDataRecord(ExtendedGpsColorNearInfraredPointDataRecord record)
         {
             if (returnIndex < 16)
             {
@@ -257,7 +256,7 @@ root.SetAction(parseResult =>
             return record with { ReturnNumber = (byte)(returnIndex + 1), NumberOfReturns = (byte)totalReturns, GpsTime = gpsTime };
         }
 
-        IBasePointDataRecord UpdateExtendedGpsWaveformPointDataRecord(ExtendedGpsWaveformPointDataRecord record)
+        ExtendedGpsWaveformPointDataRecord UpdateExtendedGpsWaveformPointDataRecord(ExtendedGpsWaveformPointDataRecord record)
         {
             if (returnIndex < 16)
             {
@@ -267,7 +266,7 @@ root.SetAction(parseResult =>
             return record with { ReturnNumber = (byte)(returnIndex + 1), NumberOfReturns = (byte)totalReturns, GpsTime = gpsTime };
         }
 
-        IBasePointDataRecord UpdateExtendedGpsColorNearInfraredWaveformPointDataRecord(ExtendedGpsColorNearInfraredWaveformPointDataRecord record)
+        ExtendedGpsColorNearInfraredWaveformPointDataRecord UpdateExtendedGpsColorNearInfraredWaveformPointDataRecord(ExtendedGpsColorNearInfraredWaveformPointDataRecord record)
         {
             if (returnIndex < 16)
             {
