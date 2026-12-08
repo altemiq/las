@@ -29,10 +29,10 @@ public readonly record struct ColorPointDataRecord :
     public const byte Id = 2;
 
     [System.Runtime.InteropServices.FieldOffset(Constants.PointDataRecord.FlagsFieldOffset)]
-    private safe readonly byte flags;
+    private readonly safe byte flags;
 
     [System.Runtime.InteropServices.FieldOffset(Constants.PointDataRecord.ClassificationFieldOffset)]
-    private safe readonly byte classification;
+    private readonly safe byte classification;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ColorPointDataRecord"/> struct from the byte array.
@@ -264,7 +264,7 @@ public readonly record struct ColorPointDataRecord :
     /// </summary>
     /// <param name="data">The data.</param>
     /// <returns>The instance of <see cref="ColorPointDataRecord"/>.</returns>
-    public static ColorPointDataRecord Create(ReadOnlySpan<byte> data) => BitConverter.IsLittleEndian ? unsafe(System.Runtime.InteropServices.MemoryMarshal.Read<ColorPointDataRecord>(data)) : new(data);
+    public static ColorPointDataRecord Create(ReadOnlySpan<byte> data) => BitConverter.IsLittleEndian ? unsafe (System.Runtime.InteropServices.MemoryMarshal.Read<ColorPointDataRecord>(data)) : new(data);
 
     /// <inheritdoc />
     IBasePointDataRecord IBasePointDataRecord.Clone() => this;
@@ -280,14 +280,11 @@ public readonly record struct ColorPointDataRecord :
         switch (BitConverter.IsLittleEndian)
         {
             case true:
-#if NET8_0_OR_GREATER
                 unsafe
                 {
                     System.Runtime.InteropServices.MemoryMarshal.Write(destination, in this);
                 }
-#else
-                System.Runtime.InteropServices.MemoryMarshal.Write(destination, ref System.Runtime.CompilerServices.Unsafe.AsRef(this));
-#endif
+
                 return Size;
             default:
                 return this.WriteLittleEndian(destination);

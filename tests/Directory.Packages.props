@@ -8,26 +8,26 @@
   <Import Project="$([MSBuild]::GetPathOfFileAbove('$(MSBuildThisFileName.Replace('Packages', 'Versions'))$(MSBuildThisFileExtension)', '$(MSBuildThisFileDirectory)'))" />
 
   <ItemGroup>
-    <PackageVersion Include="TUnit" Version="1.83.0" />
-    <PackageVersion Include="TUnit.Aspire" Version="1.83.0" />
+    <PackageVersion Include="TUnit" Version="1.90.6" />
+    <PackageVersion Include="TUnit.Aspire" Version="1.90.6" />
   </ItemGroup>
-  
+
   <ItemGroup Label="Apache">
     <PackageVersion Include="Apache.Arrow" Version="23.0.0" />
   </ItemGroup>
-  
+
   <ItemGroup Label="Aspire">
-    <PackageVersion Include="Aspire.Hosting.Testing" Version="13.6.5" />
+    <PackageVersion Include="Aspire.Hosting.Testing" Version="17.0.1" />
   </ItemGroup>
-  
+
   <ItemGroup Label="AWS">
-    <PackageVersion Include="AWSSDK.S3" Version="4.0.104.11" />
+    <PackageVersion Include="AWSSDK.S3" Version="4.1.4" />
   </ItemGroup>
-  
+
   <ItemGroup Label="Azure">
     <PackageVersion Include="Microsoft.Extensions.Azure" Version="1.14.1" />
   </ItemGroup>
-  
+
   <ItemGroup Label="DataFrames">
     <PackageVersion Include="Polars.NET" Version="1.1.0" />
     <PackageVersion Include="Polars.NET.Native.linux-arm64" Version="1.1.0" />
@@ -35,11 +35,11 @@
     <PackageVersion Include="Polars.NET.Native.win-x64" Version="1.1.0" />
     <PackageVersion Include="Polars.NET.Native.osx-arm64" Version="1.1.0" />
   </ItemGroup>
-  
+
   <Choose>
     <When Condition=" $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0')) ">
       <ItemGroup>
-        <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.0"  />
+        <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.0" />
       </ItemGroup>
     </When>
     <Otherwise>
@@ -55,7 +55,7 @@
   </Choose>
 
   <ItemGroup>
-    <GlobalPackageReference Include="Meziantou.Polyfill" Version="1.0.171" />
+    <GlobalPackageReference Include="Meziantou.Polyfill" Version="1.0.174" />
   </ItemGroup>
 
 </Project>

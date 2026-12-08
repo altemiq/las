@@ -1,8 +1,7 @@
 ﻿#!/usr/bin/env dotnet
 
 #:sdk Microsoft.NET.Sdk.Web
-#:package Azure.Storage.Blobs@12.30.1
-#:package Microsoft.Extensions.Hosting@11.0.0
+#:package Azure.Storage.Blobs@12.30.2
 #:include Extensions.cs
 
 using System.Diagnostics;

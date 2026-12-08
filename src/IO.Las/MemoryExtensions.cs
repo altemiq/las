@@ -20,7 +20,7 @@ internal static class MemoryExtensions
         /// <param name="span">The span of memory.</param>
         /// <returns>A managed object that contains the data that the <paramref name="span"/> parameter points to.</returns>
         public static T? SpanToStructure<[System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembers(System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicConstructors | System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.NonPublicConstructors)] T>(ReadOnlySpan<byte> span) =>
-            unsafe(System.Runtime.InteropServices.Marshal.PtrToStructure<T>(
+            unsafe (System.Runtime.InteropServices.Marshal.PtrToStructure<T>(
                 (nint)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.InteropServices.MemoryMarshal.GetReference(span))));
 
         /// <summary>

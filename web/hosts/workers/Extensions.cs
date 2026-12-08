@@ -1,14 +1,13 @@
-﻿#:package Microsoft.Extensions.Http.Resilience@11.0.0
-#:package Microsoft.Extensions.ServiceDiscovery@11.0.0
-#:package OpenTelemetry.Exporter.OpenTelemetryProtocol@1.20.1
-#:package OpenTelemetry.Extensions.Hosting@1.20.1
-#:package OpenTelemetry.Instrumentation.AspNetCore@1.20.2
-#:package OpenTelemetry.Instrumentation.Http@1.20.2
-#:package OpenTelemetry.Instrumentation.Runtime@1.20.1
+﻿#:package Microsoft.Extensions.Http.Resilience@11.0.1
+#:package Microsoft.Extensions.ServiceDiscovery@11.0.1
+#:package OpenTelemetry.Exporter.OpenTelemetryProtocol@1.21.0
+#:package OpenTelemetry.Extensions.Hosting@1.21.0
+#:package OpenTelemetry.Instrumentation.AspNetCore@1.21.0
+#:package OpenTelemetry.Instrumentation.Http@1.21.0
+#:package OpenTelemetry.Instrumentation.Runtime@1.21.0
 
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using Microsoft.Extensions.Hosting;
 using OpenTelemetry;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Trace;

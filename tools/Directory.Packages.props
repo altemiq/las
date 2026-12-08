@@ -15,25 +15,25 @@
   </ItemGroup>
 
   <ItemGroup Label="AWS">
-    <PackageVersion Include="AWSSDK.Extensions.NETCore.Setup" Version="4.0.102.11" />
-    <PackageVersion Include="AWSSDK.S3" Version="4.0.104.12" />
+    <PackageVersion Include="AWSSDK.Extensions.NETCore.Setup" Version="4.1.0.4" />
+    <PackageVersion Include="AWSSDK.S3" Version="4.1.4" />
   </ItemGroup>
 
   <ItemGroup Label="Azure">
-    <PackageVersion Include="Azure.Storage.Blobs" Version="12.29.1" />
+    <PackageVersion Include="Azure.Storage.Blobs" Version="12.30.2" />
     <PackageVersion Include="Microsoft.Extensions.Azure" Version="1.14.1" />
   </ItemGroup>
-  
+
   <ItemGroup Label="Microsoft.Bcl">
     <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.0" />
   </ItemGroup>
-  
+
   <ItemGroup Label="SQLite">
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.0" />
   </ItemGroup>
-  
+
   <ItemGroup Label="Coding Standards">
-    <GlobalPackageReference Include="Altemiq.DotNet.CodingStandard" Version="1.0.467" />
+    <GlobalPackageReference Include="Altemiq.DotNet.CodingStandard" Version="1.0.479" />
   </ItemGroup>
 
 </Project>

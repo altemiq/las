@@ -30,10 +30,10 @@ public readonly record struct GpsColorPointDataRecord :
     public const byte Id = 3;
 
     [System.Runtime.InteropServices.FieldOffset(Constants.PointDataRecord.FlagsFieldOffset)]
-    private safe readonly byte flags;
+    private readonly safe byte flags;
 
     [System.Runtime.InteropServices.FieldOffset(Constants.PointDataRecord.ClassificationFieldOffset)]
-    private safe readonly byte classification;
+    private readonly safe byte classification;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="GpsColorPointDataRecord"/> struct from the byte array.
@@ -284,7 +284,7 @@ public readonly record struct GpsColorPointDataRecord :
     /// </summary>
     /// <param name="data">The data.</param>
     /// <returns>The instance of <see cref="GpsColorPointDataRecord"/>.</returns>
-    public static GpsColorPointDataRecord Create(ReadOnlySpan<byte> data) => BitConverter.IsLittleEndian ? unsafe(System.Runtime.InteropServices.MemoryMarshal.Read<GpsColorPointDataRecord>(data)) : new(data);
+    public static GpsColorPointDataRecord Create(ReadOnlySpan<byte> data) => BitConverter.IsLittleEndian ? unsafe (System.Runtime.InteropServices.MemoryMarshal.Read<GpsColorPointDataRecord>(data)) : new(data);
 
     /// <inheritdoc />
     IBasePointDataRecord IBasePointDataRecord.Clone() => this;
@@ -300,14 +300,11 @@ public readonly record struct GpsColorPointDataRecord :
         switch (BitConverter.IsLittleEndian)
         {
             case true:
-#if NET8_0_OR_GREATER
                 unsafe
                 {
                     System.Runtime.InteropServices.MemoryMarshal.Write(destination, in this);
                 }
-#else
-                System.Runtime.InteropServices.MemoryMarshal.Write(destination, ref System.Runtime.CompilerServices.Unsafe.AsRef(this));
-#endif
+
                 return Size;
             default:
                 return this.WriteLittleEndian(destination);

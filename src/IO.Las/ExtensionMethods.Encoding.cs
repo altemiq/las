@@ -24,7 +24,7 @@ public static partial class ExtensionMethods
         /// <returns>A string that contains the decoded bytes from the provided read-only span.</returns>
         public string GetNullTerminatedString(ReadOnlySpan<byte> bytes)
 #if NET6_0_OR_GREATER
-            => unsafe(
+            => unsafe (
                 encoding.GetString(
                     System.Runtime.InteropServices.MemoryMarshal.CreateReadOnlySpanFromNullTerminated(
                         (byte*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.InteropServices.MemoryMarshal.GetReference(bytes)))));

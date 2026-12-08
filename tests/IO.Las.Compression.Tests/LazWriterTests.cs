@@ -638,7 +638,7 @@ public class LazWriterTests
         stream.Position = 0;
         LazReader reader = new(stream);
         _ = await Assert.That(reader.ExtendedVariableLengthRecords)
-            .HasSingleItem()
+            .HasSingleItem().And
             .ContainsOnly(e => ExtendedVariableLengthRecordComparer.Instance.Equals(e, record));
         await reader.DisposeAsync();
         await stream.DisposeAsync();

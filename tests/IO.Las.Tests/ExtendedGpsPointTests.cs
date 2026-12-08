@@ -55,11 +55,7 @@ public class ExtendedGpsPointTests
     public async Task ToMemory()
     {
         var destination = new byte[Bytes.Length];
-#if NETFRAMEWORK
-        MemoryMarshal.Write(destination, ref Point);
-#else
         MemoryMarshal.Write(destination, in Point);
-#endif
         await Assert.That(destination).IsEquivalentTo(Bytes);
     }
 

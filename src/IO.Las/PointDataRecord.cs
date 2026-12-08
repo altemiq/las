@@ -39,11 +39,11 @@ public readonly record struct PointDataRecord :
     public const byte Id = 0;
 
     [System.Runtime.InteropServices.FieldOffset(Constants.PointDataRecord.FlagsFieldOffset)]
-    private safe readonly byte flags;
+    private readonly safe byte flags;
 
 #if LAS1_1_OR_GREATER
     [System.Runtime.InteropServices.FieldOffset(Constants.PointDataRecord.ClassificationFieldOffset)]
-    private safe readonly byte classification;
+    private readonly safe byte classification;
 #endif
 
     /// <summary>
@@ -300,7 +300,7 @@ public readonly record struct PointDataRecord :
     /// </summary>
     /// <param name="data">The data.</param>
     /// <returns>The instance of <see cref="PointDataRecord"/>.</returns>
-    public static PointDataRecord Create(ReadOnlySpan<byte> data) => BitConverter.IsLittleEndian ? unsafe(System.Runtime.InteropServices.MemoryMarshal.Read<PointDataRecord>(data)) : new(data);
+    public static PointDataRecord Create(ReadOnlySpan<byte> data) => BitConverter.IsLittleEndian ? unsafe (System.Runtime.InteropServices.MemoryMarshal.Read<PointDataRecord>(data)) : new(data);
 
     /// <inheritdoc />
     IBasePointDataRecord IBasePointDataRecord.Clone() => this;
@@ -316,14 +316,11 @@ public readonly record struct PointDataRecord :
         switch (BitConverter.IsLittleEndian)
         {
             case true:
-#if NET8_0_OR_GREATER
                 unsafe
                 {
                     System.Runtime.InteropServices.MemoryMarshal.Write(destination, in this);
                 }
-#else
-                System.Runtime.InteropServices.MemoryMarshal.Write(destination, ref System.Runtime.CompilerServices.Unsafe.AsRef(this));
-#endif
+
                 return Size;
             default:
                 return this.WriteLittleEndian(destination);

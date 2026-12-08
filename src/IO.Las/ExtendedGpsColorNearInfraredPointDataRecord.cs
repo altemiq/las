@@ -29,10 +29,10 @@ public readonly record struct ExtendedGpsColorNearInfraredPointDataRecord :
     public const byte Id = 8;
 
     [System.Runtime.InteropServices.FieldOffset(Constants.ExtendedPointDataRecord.FlagsFieldOffset)]
-    private safe readonly byte flags;
+    private readonly safe byte flags;
 
     [System.Runtime.InteropServices.FieldOffset(Constants.ExtendedPointDataRecord.ClassificationFlagsFieldOffset)]
-    private safe readonly byte classificationFlags;
+    private readonly safe byte classificationFlags;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ExtendedGpsColorNearInfraredPointDataRecord"/> struct from the byte array.
@@ -352,7 +352,7 @@ public readonly record struct ExtendedGpsColorNearInfraredPointDataRecord :
     /// </summary>
     /// <param name="data">The data.</param>
     /// <returns>The instance of <see cref="ExtendedGpsColorNearInfraredPointDataRecord"/>.</returns>
-    public static ExtendedGpsColorNearInfraredPointDataRecord Create(ReadOnlySpan<byte> data) => BitConverter.IsLittleEndian ? unsafe(System.Runtime.InteropServices.MemoryMarshal.Read<ExtendedGpsColorNearInfraredPointDataRecord>(data)) : new(data);
+    public static ExtendedGpsColorNearInfraredPointDataRecord Create(ReadOnlySpan<byte> data) => BitConverter.IsLittleEndian ? unsafe (System.Runtime.InteropServices.MemoryMarshal.Read<ExtendedGpsColorNearInfraredPointDataRecord>(data)) : new(data);
 
     /// <inheritdoc />
     IBasePointDataRecord IBasePointDataRecord.Clone() => this;
@@ -368,14 +368,11 @@ public readonly record struct ExtendedGpsColorNearInfraredPointDataRecord :
         switch (BitConverter.IsLittleEndian)
         {
             case true:
-#if NET8_0_OR_GREATER
                 unsafe
                 {
                     System.Runtime.InteropServices.MemoryMarshal.Write(destination, in this);
                 }
-#else
-                System.Runtime.InteropServices.MemoryMarshal.Write(destination, ref System.Runtime.CompilerServices.Unsafe.AsRef(this));
-#endif
+
                 return Size;
             default:
                 return this.WriteLittleEndian(destination);

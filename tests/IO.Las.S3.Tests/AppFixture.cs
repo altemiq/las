@@ -1,7 +1,6 @@
 ﻿namespace Altemiq.IO.Las.S3;
 
 using Aspire.Hosting.ApplicationModel;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 public class AppFixture : TUnit.Aspire.AspireFixture<Projects.IO_Las_AWS_AppHost>

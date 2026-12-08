@@ -6,16 +6,16 @@
 
   <ItemGroup>
     <PackageVersion Include="Humanizer.Core" Version="3.0.10" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.9.0" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.9.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageVersion Include="Meziantou.Polyfill" Version="1.0.171" />
+    <PackageVersion Include="Meziantou.Polyfill" Version="1.0.174" />
   </ItemGroup>
 
   <ItemGroup Label="Coding Standards">
-    <GlobalPackageReference Include="Altemiq.DotNet.CodingStandard" Version="1.0.467" />
+    <GlobalPackageReference Include="Altemiq.DotNet.CodingStandard" Version="1.0.479" />
   </ItemGroup>
 
 </Project>

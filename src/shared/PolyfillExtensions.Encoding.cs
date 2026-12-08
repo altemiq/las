@@ -23,7 +23,7 @@ internal static partial class PolyfillExtensions
         /// <param name="bytes">A read-only byte span to decode to a Unicode string.</param>
         /// <returns>A string that contains the decoded bytes from the provided read-only span.</returns>
         public string GetString(ReadOnlySpan<byte> bytes) =>
-            unsafe(encoding.GetString(
+            unsafe (encoding.GetString(
                 (byte*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.InteropServices.MemoryMarshal.GetReference(bytes)),
                 bytes.Length));
 
@@ -33,7 +33,7 @@ internal static partial class PolyfillExtensions
         /// <param name="chars">The span of characters to encode.</param>
         /// <returns>The number of bytes produced by encoding the specified character span.</returns>
         public int GetByteCount(ReadOnlySpan<byte> chars) =>
-            unsafe(encoding.GetByteCount(
+            unsafe (encoding.GetByteCount(
                 (char*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.InteropServices.MemoryMarshal.GetReference(chars)),
                 chars.Length));
 
@@ -43,18 +43,13 @@ internal static partial class PolyfillExtensions
         /// <param name="chars">The span containing the set of characters to encode.</param>
         /// <param name="bytes">The byte span to hold the encoded bytes.</param>
         /// <returns>The number of encoded bytes.</returns>
-        public int GetBytes(ReadOnlySpan<char> chars, Span<byte> bytes)
-        {
-            if (chars.Length is 0)
-            {
-                return 0;
-            }
-
-            return unsafe(encoding.GetBytes(
-                (char*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.InteropServices.MemoryMarshal.GetReference(chars)),
-                chars.Length,
-                (byte*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.InteropServices.MemoryMarshal.GetReference(bytes)),
-                bytes.Length));
-        }
+        public int GetBytes(ReadOnlySpan<char> chars, Span<byte> bytes) =>
+            chars.Length is 0
+                ? 0
+                : unsafe (encoding.GetBytes(
+                    (char*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.InteropServices.MemoryMarshal.GetReference(chars)),
+                    chars.Length,
+                    (byte*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.InteropServices.MemoryMarshal.GetReference(bytes)),
+                    bytes.Length));
     }
 }

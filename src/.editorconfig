@@ -17,3 +17,6 @@ dotnet_diagnostic.S1244.severity = none
 
 # S6640: Do not use unsafe blocks
 dotnet_diagnostic.S6640.severity = none
+
+# SA1008: Opening parenthesis should not be preceded by a space.
+dotnet_diagnostic.SA1008.severity = none
